@@ -28,6 +28,14 @@ composer validate --no-check-all
 # https://git-scm.com/docs/git-merge-base#_discussion
 TO_MERGE=$(git merge-base develop HEAD)
 
+# Local development files must not be committed.
+LOCAL_DEV_FILES=$( git diff $TO_MERGE --name-only --diff-filter=ACMR -- composer.lock .lando.yml .vscode)
+if [ ! -z "$LOCAL_DEV_FILES" ]; then
+  echo "*** Local development files must not be committed ***"
+  echo "$LOCAL_DEV_FILES"
+  exit 1
+fi
+
 PHP_EXTENSIONS="php,inc,module,install,profile,theme,yml"
 PHP_LIST=$( git diff $TO_MERGE --name-only --diff-filter=ACMRX -- "*.php" "*.inc" "*.yml" "*.module" "*.install" "*.profile" "*.theme")
 if [ ! -z "$PHP_LIST" ]; then
@@ -59,6 +67,7 @@ if [ ! -z "$CSS_LIST" ]; then
   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
   export NVM_DIR="$HOME/.nvm"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  cp web/profiles/utexas/package.json package.json
   nvm install 20 && nvm use 20
   npm install
   echo "*** Changed CSS files ****"

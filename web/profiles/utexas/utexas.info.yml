@@ -2,7 +2,7 @@ name: UTexas
 type: profile
 description: Installation profile for the UT Drupal Kit.
 core_version_requirement: '^10 || ^11'
-version: '3.33.7'
+version: '3.34.0'
 distribution:
   name: UT Drupal Kit
 dependencies:
@@ -40,6 +40,7 @@ install:
   - drupal:admin_toolbar
   - drupal:breadcrumbs_visibility
   - drupal:diff
+  - drupal:editoria11y
   - drupal:entity_clone
   - drupal:entity_usage
   - drupal:features
