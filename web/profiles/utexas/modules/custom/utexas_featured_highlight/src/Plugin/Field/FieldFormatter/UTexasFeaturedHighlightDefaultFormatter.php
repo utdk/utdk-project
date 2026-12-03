@@ -356,6 +356,7 @@ class UTexasFeaturedHighlightDefaultFormatter extends FormatterBase implements C
         $media_render_array = [
           '#theme' => 'image_style',
           '#uri' => $image->uri,
+          '#alt' => $media_attributes[0]['alt'],
           '#attributes' => [],
           '#style_name' => 'utexas_image_style_500w',
           '#cache' => [
