@@ -3,3 +3,5 @@ services:
   Drupal\bootstrap_horizontal_tabs\Hook\BootstrapHorizontalTabsHooks:
     class: Drupal\bootstrap_horizontal_tabs\Hook\BootstrapHorizontalTabsHooks
     autowire: true
+parameters:
+  bootstrap_horizontal_tabs.skip_procedural_hook_scan: true
