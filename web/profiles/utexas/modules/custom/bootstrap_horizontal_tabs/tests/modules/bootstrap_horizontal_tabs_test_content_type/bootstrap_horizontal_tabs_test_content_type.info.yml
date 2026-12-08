@@ -1,0 +1,7 @@
+name: 'Bootstrap Horizontal Tabs Test Content Type'
+type: module
+description: 'Test content type containing a bootstrap horizontal tabs field'
+package: Testing
+dependencies:
+  - drupal:bootstrap_horizontal_tabs
+core_incompatible: false

@@ -1,0 +1,5 @@
+
+services:
+  Drupal\bootstrap_horizontal_tabs\Hook\BootstrapHorizontalTabsHooks:
+    class: Drupal\bootstrap_horizontal_tabs\Hook\BootstrapHorizontalTabsHooks
+    autowire: true
