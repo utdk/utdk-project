@@ -14,9 +14,3 @@ field.field_settings.bootstrap_horizontal_tabs:
       label: 'Allowed text formats'
       sequence:
         type: string
-bootstrap_horizontal_tabs.settings:
-  type: config_entity
-  mapping:
-    version:
-      type: string
-      label: 'Bootstrap version'
