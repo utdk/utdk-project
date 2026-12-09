@@ -1,15 +1,18 @@
+/* eslint-disable no-restricted-globals */
 /**
  * @file
  * Support "deep linking" to Bootstrap tabs.
  */
 
-(Drupal => {
-  window.addEventListener('load', function () {
-    let url = location.href.replace(/\/$/, '');
+(() => {
+  window.addEventListener("load", () => {
+    const url = location.href.replace(/\/$/, "");
     if (location.hash) {
-      const params = url.split('#');
+      const params = url.split("#");
       const anchor = params[1];
-      const anchoredTab = document.querySelector('#bootstrap-horizontal-tabs a[href="#' + anchor + '"]');
+      const anchoredTab = document.querySelector(
+        `#bootstrap-horizontal-tabs a[href="#${anchor}"]`
+      );
       if (anchoredTab) {
         anchoredTab.click();
         setTimeout(() => {
@@ -17,5 +20,5 @@
         }, 750);
       }
     }
-  })
+  });
 })(Drupal);
