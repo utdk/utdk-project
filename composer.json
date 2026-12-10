@@ -4,10 +4,6 @@
     "type": "project",
     "license": ["GPL-2.0-or-later"],
     "repositories": {
-        "asset-packagist": {
-            "type": "composer",
-            "url": "https://asset-packagist.org"
-        },
         "upstream": {
             "type": "path",
             "url": "upstream-configuration"
@@ -83,7 +79,6 @@
             "composer/installers": true,
             "cweagans/composer-patches": true,
             "drupal/core-composer-scaffold": true,
-            "oomphinc/composer-installers-extender": true,
             "simplesamlphp/composer-module-installer": true,
             "utexas/*": true,
             "phpstan/extension-installer": true,
