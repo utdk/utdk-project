@@ -11,7 +11,9 @@ link-options:
 confirm-remove:
   js:
     js/confirmRemove.js: {}
-
+  dependencies:
+    - core/drupal
+    - core/jquery
 draggable-table:
   css:
     theme:
