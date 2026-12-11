@@ -3,6 +3,7 @@ auto-anchors:
     js/autoAnchors.js: {}
     js/linkAccessibility.js: []
   dependencies:
+    - core/drupal
     - core/once
     - core/jquery
 utexas-install:
