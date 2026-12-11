@@ -37,3 +37,6 @@ bootstrap5-js:
   js:
     js/Bootstrap5/bootstrap.bundle.min.js: {}
     js/Bootstrap5/tooltip-initialize.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
