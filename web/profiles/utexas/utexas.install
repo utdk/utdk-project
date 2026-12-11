@@ -37,10 +37,6 @@ function utexas_preprocess_install_page(&$variables) {
  * @see system_install()
  */
 function utexas_install() {
-  // Set front page to "node".
-  \Drupal::configFactory()
-    ->getEditable('system.site')
-    ->set('page.front', '/node')->save();
   // Restrict user registration to admin role creation.
   \Drupal::configFactory()
     ->getEditable('user.settings')
@@ -50,9 +46,6 @@ function utexas_install() {
     ->getEditable('system.theme')
     ->set('admin', 'claro')
     ->set('default', 'speedway')->save();
-  \Drupal::configFactory()
-    ->getEditable('node.settings')
-    ->set('use_admin_theme', TRUE)->save();
   // Set Media Library pager to 'full' instead of 'mini (#985).
   \Drupal::configFactory()
     ->getEditable('views.view.media_library')
@@ -94,19 +87,11 @@ function utexas_install() {
   // Add configuration for the Metatag Twitter module to set default
   // page title and URL meta.
   InstallationHelper::populateDefaultMetatags();
-  // Set /admin/people configuration to UT Drupal Kit default.
-  InstallationHelper::configurePeopleView();
 
   // Set frontpage to use custom UTexas Frontpage view (#2328).
   \Drupal::configFactory()
     ->getEditable('system.site')
     ->set('page.front', '/utexas-frontpage')->save();
-
-  // Disable page and feed display on default frontpage (#2328).
-  \Drupal::configFactory()
-    ->getEditable('views.view.frontpage')
-    ->set('display.feed_1.display_options.enabled', 0)
-    ->set('display.page_1.display_options.enabled', 0)->save();
 
   $state_api = \Drupal::state();
   // Set Full HTML configuration opt-in.
@@ -750,13 +735,6 @@ function utexas_update_8143() {
 }
 
 /**
- * Convert incorrectly migrated metatags robots array to string.
- */
-function utexas_update_8144() {
-  InstallationHelper::normalizeRobotsMetatags();
-}
-
-/**
  * Discontinue utexas_block_library_access in favor of Drupal 10.1 permissions.
  */
 function utexas_update_8145() {
@@ -1145,13 +1123,6 @@ function utexas_update_8161() {
   $view_display = \Drupal::service('entity_display.repository')->getViewDisplay('user', 'user');
   $view_display->setComponent('field_utexas_full_name', ['type' => 'string']);
   $view_display->save();
-}
-
-/**
- * Update People View (#848).
- */
-function utexas_update_8162() {
-  InstallationHelper::configurePeopleView();
 }
 
 /**

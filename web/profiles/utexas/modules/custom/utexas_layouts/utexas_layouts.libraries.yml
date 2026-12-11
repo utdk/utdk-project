@@ -25,6 +25,11 @@ layout_builder_ui:
   js:
     js/layout-builder-form-error.js: {}
     js/sectionBackground.js: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupal
+
 background-colors:
   css:
     theme:

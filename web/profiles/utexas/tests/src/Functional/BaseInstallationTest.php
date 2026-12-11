@@ -136,7 +136,7 @@ class BaseInstallationTest extends BrowserTestBase {
     ];
     $this->assertEquals($ckeditor_actual, $ckeditor_expected);
     $allowed_tags = $this->config('filter.format.flex_html')->get('filters.filter_html.settings.allowed_html');
-    $tags_to_test = '<a href hreflang class id name role title aria-controls aria-haspopup aria-label aria-expanded aria-selected data-* media rel target> <abbr title class id role> <address class id role> <article class id role> <aside class id role> <audio class id role autoplay buffered controls loop muted preload src volume> <blockquote class id role> <br class id role> <button type class id role aria-label aria-expanded aria-controls aria-haspopup data-* title> <caption class id role> <cite title class id role> <code class id role> <col class id role> <colgroup class id role> <del class id role> <details class id role> <dl class id role> <dt class id role> <dd class id role> <div role class id aria-label aria-labelledby aria-hidden data-* tabindex> <drupal-url data-*> <drupal-media data-* alt title> <em class id role> <figure class id role> <figcaption class id role> <footer class id role> <header class id role> <hr class id role> <h1 class id role> <h2 class id role> <h3 class id role> <h4 class id role> <h5 class id role> <h6 class id role> <img alt height width align class id role src data-* title> <i class id role> <li role class id aria-controls aria-current data-*> <mark class id role> <nav class id role aria-label> <ol class id role aria-labelledby start type> <p class id role> <pre class id role> <q class id cite> <rowspan class id role> <s class id role> <section class id role> <small class id role> <span class id role aria-hidden> <source src type> <strike class id role> <strong class id role> <sub class id role> <summary class id role> <sup class id role> <table border class id role title> <tbody class id role> <td class id role colspan rowspan headers title> <tfoot class id role> <th colspan rowspan headers scope class id role> <thead class id role> <time class id role> <tr class id role> <track src sclang label default> <u class id role> <ul class id role background bgcolor aria-labelledby> <video width height controls autoplay buffered loop muted playsinline poster preload src>';
+    $tags_to_test = '<a href hreflang class id name role title aria-controls aria-haspopup aria-label aria-expanded aria-selected data-* media rel target> <abbr title class id role> <address class id role> <article class id role> <aside class id role> <audio class id role autoplay buffered controls loop muted preload src volume> <blockquote class id role> <br class id role> <button type class id role aria-label aria-expanded aria-controls aria-haspopup data-* title> <caption class id role> <cite title class id role> <code class id role> <col class id role> <colgroup class id role> <dd class id role> <del class id role> <details class id role> <div role class id aria-label aria-labelledby aria-hidden data-* tabindex> <dl class id role> <drupal-media data-* alt title> <drupal-url data-*> <dt class id role> <em class id role> <figcaption class id role> <figure class id role> <footer class id role> <h1 class id role> <h2 class id role> <h3 class id role> <h4 class id role> <h5 class id role> <h6 class id role> <header class id role> <hr class id role> <i class id role> <img alt height width align class id role src data-* title> <li role class id aria-controls aria-current data-*> <mark class id role> <nav class id role aria-label> <ol class id role aria-labelledby start type> <p class id role> <pre class id role> <q class id cite> <rowspan class id role> <s class id role> <section class id role> <small class id role> <source src type> <span class id role aria-hidden> <strike class id role> <strong class id role> <sub class id role> <summary class id role> <sup class id role> <table border class id role title> <tbody class id role> <td class id role colspan rowspan headers title> <tfoot class id role> <th colspan rowspan headers scope class id role> <thead class id role> <time class id role> <tr class id role> <track src sclang label default> <u class id role> <ul class id role background bgcolor aria-labelledby> <video width height controls autoplay buffered loop muted playsinline poster preload src>';
     $this->assertEquals($tags_to_test, $allowed_tags);
     // Assert Flex HTML filter are enabled.
     $filter_status = $this->config('filter.format.flex_html')->get('filters.filter_autop.status');
@@ -273,6 +273,20 @@ class BaseInstallationTest extends BrowserTestBase {
     // Site managers cannot access the Layout Builder Styles configuration page.
     $this->drupalGet('admin/config/content/layout_builder_style');
     $assert->statusCodeEquals(403);
+
+    // Verify the Full name field is present in the admin people view.
+    $full_name = 'Bevo Longhorn';
+    $this->drupalCreateUser([], NULL, FALSE, [
+      'field_utexas_full_name' => $full_name,
+    ]);
+    $this->drupalLogin($this->initializeAdminUser(['administer users']));
+    $this->drupalGet('admin/people');
+    $assert->statusCodeEquals(200);
+    $assert->elementTextContains('css', 'th.views-field-field-utexas-full-name', 'Full name');
+    // The exposed "Name or email contains" filter also searches full names.
+    $this->drupalGet('admin/people', ['query' => ['user' => $full_name]]);
+    $assert->elementTextContains('css', 'td.views-field-field-utexas-full-name', $full_name);
+    $assert->elementsCount('css', 'tbody tr', 1);
 
     // Verify demo content renders as expected.
     /** @var \Drupal\Core\Extension\ModuleInstaller $module_installer */

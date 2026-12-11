@@ -41,7 +41,7 @@ jobs:
           if [ -z "$BRANCH" ]; then
             BRANCH="develop"
           fi
-          composer create-project utexas/utdk-project:dev-$BRANCH --stability=dev --remove-vcs --no-install
+          gh repo clone utexas-utdk/utdk-project -- --branch=$BRANCH --depth=1
           cd utdk-project
           composer config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer config --no-interaction allow-plugins.phpstan/extension-installer true
