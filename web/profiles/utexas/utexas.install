@@ -166,7 +166,7 @@ function utexas_update_8103() {
  * Add Google CSE permission to Authenticated role.
  */
 function utexas_update_8104() {
-  user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, ['search Google CSE']);
+  Role::loadOverrideFree(RoleInterface::AUTHENTICATED_ID)->grantPermissions(['search Google CSE']);
 }
 
 /**
