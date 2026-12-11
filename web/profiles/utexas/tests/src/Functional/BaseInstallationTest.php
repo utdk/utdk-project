@@ -192,6 +192,19 @@ class BaseInstallationTest extends BrowserTestBase {
     $this->assertEquals($actual_metatag_defaults, $expected_metatag_defaults);
     $this->assertStringContainsString('ut_tower.jpg', $og_image);
 
+    // Test anonymous and authenticated default permissions.
+    $entity_type_manager = \Drupal::entityTypeManager();
+    /** @var Drupal\user\Entity\Role $role */
+    $role = $entity_type_manager->getStorage('user_role')->load('anonymous');
+    foreach (['access content', 'use text format restricted_html', 'view media'] as $permission) {
+      $this->assertTrue($role->hasPermission($permission));
+    }
+    /** @var Drupal\user\Entity\Role $role */
+    $role = $entity_type_manager->getStorage('user_role')->load('authenticated');
+    foreach (['access content', 'view media'] as $permission) {
+      $this->assertTrue($role->hasPermission($permission));
+    }
+
     // Test Content Editor Role permissions.
     $testContentEditorUser = $this->initializeContentEditor();
     $this->drupalLogin($testContentEditorUser);
