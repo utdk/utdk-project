@@ -93,12 +93,6 @@ function utexas_install() {
     ->getEditable('system.site')
     ->set('page.front', '/utexas-frontpage')->save();
 
-  // Disable page and feed display on default frontpage (#2328).
-  \Drupal::configFactory()
-    ->getEditable('views.view.frontpage')
-    ->set('display.feed_1.display_options.enabled', 0)
-    ->set('display.page_1.display_options.enabled', 0)->save();
-
   $state_api = \Drupal::state();
   // Set Full HTML configuration opt-in.
   $state_api->set('full_html_updates', 1);

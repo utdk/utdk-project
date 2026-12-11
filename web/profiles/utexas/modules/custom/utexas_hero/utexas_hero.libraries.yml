@@ -1,3 +1,6 @@
 hero_formatters_split:
   js:
     js/hero-formatters-split.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

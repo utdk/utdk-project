@@ -24,6 +24,7 @@ dependencies:
   - drupal:options
   - drupal:path
   - drupal:taxonomy
+  - drupal:text_with_summary
   - drupal:toolbar
   - drupal:views
 install:

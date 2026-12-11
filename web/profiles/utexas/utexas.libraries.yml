@@ -3,6 +3,7 @@ auto-anchors:
     js/autoAnchors.js: {}
     js/linkAccessibility.js: []
   dependencies:
+    - core/drupal
     - core/once
     - core/jquery
 utexas-install:
@@ -36,3 +37,6 @@ bootstrap5-js:
   js:
     js/Bootstrap5/bootstrap.bundle.min.js: {}
     js/Bootstrap5/tooltip-initialize.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
