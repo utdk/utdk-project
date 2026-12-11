@@ -57,18 +57,16 @@ function utexas_install() {
     ->set('cache.page.max_age', 86400)->save();
 
   // Add permissions to anonymous role.
-  $anon_perms = [
+  Role::loadOverrideFree(RoleInterface::ANONYMOUS_ID)->grantPermissions([
     'access content',
     'use text format restricted_html',
     'view media',
-  ];
-  user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, $anon_perms);
+  ]);
   // Add permissions to authenticated role.
-  $auth_perms = [
+  Role::loadOverrideFree(RoleInterface::AUTHENTICATED_ID)->grantPermissions([
     'access content',
     'view media',
-  ];
-  user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, $auth_perms);
+  ]);
 
   // Add default manager and editor roles.
   Role::create([
