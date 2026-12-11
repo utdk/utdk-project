@@ -26,7 +26,7 @@ dependencies:
     - field.field.node.utprof_profile.field_utprof_website_link
     - node.type.utprof_profile
   module:
-    - bootstrap_horizontal_tabs
+    - utexas_bootstrap_horizontal_tabs
     - layout_builder
     - link
     - text

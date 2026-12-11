@@ -4,7 +4,7 @@ package: 'UT Drupal Kit Profile Feature'
 type: module
 core_version_requirement: ^10 || ^11
 dependencies:
-  - 'bootstrap_horizontal_tabs:bootstrap_horizontal_tabs'
+  - 'utexas_bootstrap_horizontal_tabs:utexas_bootstrap_horizontal_tabs'
   - 'breadcrumbs_visibility:breadcrumbs_visibility'
   - 'drupal:field'
   - 'drupal:field_group'

@@ -1,0 +1,9 @@
+name: 'UTexas Bootstrap Horizontal Tabs'
+description: 'Provides a custom field type displayed as horizontal tabs'
+type: module
+core_version_requirement: ^11 || ^12
+dependencies:
+  - drupal:field
+  - drupal:text
+package: UTexas
+core_incompatible: false

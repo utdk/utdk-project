@@ -1,0 +1,2 @@
+parameters:
+  utexas_bootstrap_horizontal_tabs.skip_procedural_hook_scan: true

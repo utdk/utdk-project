@@ -1678,3 +1678,40 @@ function utexas_update_11016() {
     \Drupal::service('module_installer')->uninstall([$module], FALSE);
   }
 }
+
+
+/**
+ * Uninstall bootstrap_horizontal_tabs and install utexas_bootstrap_horizontal_tabs module.
+ */
+function utexas_update_11017() {
+  $config_names = [
+    'core.entity_form_display.node.utprof_profile.default',
+    'core.entity_view_display.node.utprof_profile.default',
+    'core.entity_view_display.node.utprof_profile.full',
+    'core.entity_view_display.node.utprof_profile.teaser',
+    'core.entity_view_display.node.utprof_profile.utexas_basic',
+    'core.entity_view_display.node.utprof_profile.utexas_name_only',
+    'core.entity_view_display.node.utprof_profile.utexas_prominent',
+    'field.field.node.utprof_profile.field_utprof_content',
+    'field.storage.node.field_utprof_content',
+  ];
+  foreach ($config_names as $config_name) {
+    $config = \Drupal::configFactory()->getEditable($config_name);
+    $config_path = \Drupal::service('extension.list.module')->getPath('utprof_content_type_profile') . '/config/install/' . $config_name . '.yml';
+    if (!empty($config_path)) {
+      $data = Yaml::parse(file_get_contents($config_path));
+      if (is_array($data)) {
+        $config->setData($data)->save();
+      }
+    }
+  }
+  $module_install = 'utexas_bootstrap_horizontal_tabs';
+  if (\Drupal::moduleHandler()->moduleExists($module_install) === FALSE) {
+    \Drupal::service('module_installer')->install([$module_install]);
+  }
+  $module_uninstall = 'bootstrap_horizontal_tabs';
+  if (InstallationHelper::moduleHasNoActiveDependencies($module_uninstall)) {
+    \Drupal::service('module_installer')->uninstall([$module_uninstall], FALSE);
+  }
+
+}
