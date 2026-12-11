@@ -62,13 +62,13 @@ function utexas_install() {
     'use text format restricted_html',
     'view media',
   ];
-  // user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, $anon_perms);
-  // // Add permissions to authenticated role.
-  // $auth_perms = [
-  //   'access content',
-  //   'view media',
-  // ];
-  // user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, $auth_perms);
+  user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, $anon_perms);
+  // Add permissions to authenticated role.
+  $auth_perms = [
+    'access content',
+    'view media',
+  ];
+  user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, $auth_perms);
 
   // Add default manager and editor roles.
   Role::create([
