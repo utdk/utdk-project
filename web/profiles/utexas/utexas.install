@@ -1680,7 +1680,9 @@ function utexas_update_11016() {
 }
 
 /**
- * Uninstall bootstrap_horizontal_tabs and install utexas_bootstrap_horizontal_tabs module.
+ * Uninstall bootstrap_horizontal_tabs module (#387).
+ *
+ * Install utexas_bootstrap_horizontal_tabs module (#387).
  */
 function utexas_update_11017() {
   $config_names = [
