@@ -1678,3 +1678,29 @@ function utexas_update_11016() {
     \Drupal::service('module_installer')->uninstall([$module], FALSE);
   }
 }
+
+/**
+ * Replace iframe_title_filter with utexas_iframe_title_filter (#390).
+ */
+function utexas_update_11017() {
+  $installer = \Drupal::service('module_installer');
+  $module_handler = \Drupal::moduleHandler();
+  $new = 'utexas_iframe_title_filter';
+  $legacy = 'iframe_title_filter';
+
+  if (!$module_handler->moduleExists($new)) {
+    // Installing runs utexas_iframe_title_filter_install(), which moves every
+    // text format from the legacy filter to the new one.
+    $installer->install([$new]);
+  }
+  else {
+    // The module was installed earlier, e.g. by hand, so its install hook
+    // won't run again. Migrate any text formats still on the legacy filter.
+    $module_handler->loadInclude($new, 'install');
+    _utexas_iframe_title_filter_migrate_formats();
+  }
+
+  if (InstallationHelper::moduleHasNoActiveDependencies($legacy)) {
+    $installer->uninstall([$legacy], FALSE);
+  }
+}

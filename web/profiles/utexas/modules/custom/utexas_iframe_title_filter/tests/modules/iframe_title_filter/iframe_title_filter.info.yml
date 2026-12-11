@@ -1,0 +1,8 @@
+name: 'Legacy iFrame Title Filter (test)'
+type: module
+description: 'Stands in for the legacy iframe_title_filter module in migration tests.'
+package: Testing
+hidden: true
+core_version_requirement: ^10.1 || ^11 || ^12
+dependencies:
+  - drupal:filter

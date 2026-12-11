@@ -1,0 +1,79 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for utexas_iframe_title_filter.
+ */
+
+declare(strict_types=1);
+
+use Drupal\filter\Entity\FilterFormat;
+
+/**
+ * Implements hook_install().
+ *
+ * Moves text formats that use the filter from the legacy iframe_title_filter
+ * module over to this module's filter, keeping its status, weight and
+ * settings. Afterward, nothing depends on iframe_title_filter, so it can be
+ * uninstalled.
+ */
+function utexas_iframe_title_filter_install(bool $is_syncing): void {
+  // During a config import, the incoming text format config is the source of
+  // truth, so don't change it.
+  if ($is_syncing) {
+    return;
+  }
+  _utexas_iframe_title_filter_migrate_formats();
+}
+
+/**
+ * Replaces the legacy iframe title filter in every text format.
+ *
+ * @return string[]
+ *   The IDs of the text formats that were updated.
+ */
+function _utexas_iframe_title_filter_migrate_formats(): array {
+  $legacy_id = 'filter_iframe_title';
+  $new_id = 'utexas_filter_iframe_title';
+  $migrated = [];
+
+  $config_factory = \Drupal::configFactory();
+  foreach ($config_factory->listAll('filter.format.') as $config_name) {
+    // Edit the raw config first. The entity API can't be used yet: it builds
+    // every filter plugin in the format, and the legacy plugin doesn't exist
+    // if the old module's code was removed before this ran.
+    $config = $config_factory->getEditable($config_name);
+    $filters = $config->get('filters') ?? [];
+    if (!isset($filters[$legacy_id])) {
+      continue;
+    }
+    $legacy = $filters[$legacy_id];
+    unset($filters[$legacy_id]);
+
+    // A format might already have the new filter, e.g. if someone added it by
+    // hand. Keep that config and just drop the legacy entry.
+    $filters[$new_id] ??= [
+      'id' => $new_id,
+      'provider' => 'utexas_iframe_title_filter',
+      'status' => $legacy['status'] ?? FALSE,
+      'weight' => $legacy['weight'] ?? 100,
+      'settings' => $legacy['settings'] ?? [],
+    ];
+    $config->set('filters', $filters)->save();
+
+    // Now that every filter can be loaded, save through the entity API so
+    // dependencies are recalculated, which drops iframe_title_filter.
+    $format_id = $config->get('format');
+    $storage = \Drupal::entityTypeManager()->getStorage('filter_format');
+    $storage->resetCache([$format_id]);
+    FilterFormat::load($format_id)->save();
+    $migrated[] = $format_id;
+  }
+
+  if ($migrated) {
+    \Drupal::logger('utexas_iframe_title_filter')->notice('Moved the iFrame title filter to utexas_iframe_title_filter in these text formats: %formats.', [
+      '%formats' => implode(', ', $migrated),
+    ]);
+  }
+  return $migrated;
+}

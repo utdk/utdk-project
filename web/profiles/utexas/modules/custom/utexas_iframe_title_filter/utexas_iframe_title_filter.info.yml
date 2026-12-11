@@ -1,0 +1,5 @@
+name: iFrame Title Filter
+type: module
+description: Add a missing title attribute to iFrames
+core_version_requirement: ^10.1 || ^11 || ^12
+package: Text filters

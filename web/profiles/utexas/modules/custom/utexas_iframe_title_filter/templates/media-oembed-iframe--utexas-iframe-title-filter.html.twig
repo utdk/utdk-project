@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Custom theme implementation to display an oEmbed resource in an iframe.
+ *
+ * @ingroup themeable
+ */
+#}
+{% set title = resource.getTitle() ?? ("Embedded content from " ~ resource.getProvider().getName()) %}
+<!DOCTYPE html>
+<html>
+  <title>{{ title|t }}</title>
+  <head>
+    <css-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body style="margin: 0">
+    {{ media|raw }}
+  </body>
+</html>

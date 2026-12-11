@@ -7,12 +7,12 @@ dependencies:
     - core.entity_view_mode.media.utexas_thumbnail
   module:
     - editor
-    - iframe_title_filter
     - linkit
     - media
     - pathologic
     - responsive_tables_filter
     - url_embed
+    - utexas_iframe_title_filter
     - utexas_qualtrics_filter
 name: 'Flex HTML'
 format: flex_html
@@ -68,12 +68,6 @@ filters:
     provider: filter
     status: true
     weight: -38
-    settings: {  }
-  filter_iframe_title:
-    id: filter_iframe_title
-    provider: iframe_title_filter
-    status: true
-    weight: -41
     settings: {  }
   filter_pathologic:
     id: filter_pathologic
@@ -142,3 +136,9 @@ filters:
     weight: -35
     settings:
       url_prefix: ''
+  utexas_filter_iframe_title:
+    id: utexas_filter_iframe_title
+    provider: utexas_iframe_title_filter
+    status: true
+    weight: -41
+    settings: {  }

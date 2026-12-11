@@ -46,7 +46,6 @@ install:
   - drupal:features
   - drupal:feed_block
   - drupal:google_tag
-  - drupal:iframe_title_filter
   - drupal:layout_builder_iframe_modal
   - drupal:layout_builder_styles
   - drupal:menu_trail_by_path
@@ -80,6 +79,7 @@ install:
   - utexas_google_search
   - utexas_hero
   - utexas_hero_carousel
+  - utexas_iframe_title_filter
   - utexas_image_link
   - utexas_layouts
   - utexas_layout_builder_styles

@@ -1,0 +1,5 @@
+
+services:
+  Drupal\utexas_iframe_title_filter\Hook\IframeTitleFilterHooks:
+    class: Drupal\utexas_iframe_title_filter\Hook\IframeTitleFilterHooks
+    autowire: true
