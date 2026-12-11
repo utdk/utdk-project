@@ -274,6 +274,20 @@ class BaseInstallationTest extends BrowserTestBase {
     $this->drupalGet('admin/config/content/layout_builder_style');
     $assert->statusCodeEquals(403);
 
+    // Verify the Full name field is present in the admin people view.
+    $full_name = 'Bevo Longhorn';
+    $this->drupalCreateUser([], NULL, FALSE, [
+      'field_utexas_full_name' => $full_name,
+    ]);
+    $this->drupalLogin($this->initializeAdminUser(['administer users']));
+    $this->drupalGet('admin/people');
+    $assert->statusCodeEquals(200);
+    $assert->elementTextContains('css', 'th.views-field-field-utexas-full-name', 'Full name');
+    // The exposed "Name or email contains" filter also searches full names.
+    $this->drupalGet('admin/people', ['query' => ['user' => $full_name]]);
+    $assert->elementTextContains('css', 'td.views-field-field-utexas-full-name', $full_name);
+    $assert->elementsCount('css', 'tbody tr', 1);
+
     // Verify demo content renders as expected.
     /** @var \Drupal\Core\Extension\ModuleInstaller $module_installer */
     $module_installer = $this->container->get('module_installer');
