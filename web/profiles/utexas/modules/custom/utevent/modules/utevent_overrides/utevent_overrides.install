@@ -5,9 +5,11 @@
  * Utevent overrides module installation file.
  */
 
+use Drupal\Core\Extension\ModuleWeight;
+
 /**
  * Implements hook_install().
  */
 function utevent_overrides_install() {
-  module_set_weight('utevent_overrides', 10);
+  \Drupal::service(ModuleWeight::class)->set('utevent_overrides', 10);
 }

@@ -5,9 +5,11 @@
  * Utprof overrides module installation file.
  */
 
+use Drupal\Core\Extension\ModuleWeight;
+
 /**
  * Implements hook_install().
  */
 function utprof_overrides_install() {
-  module_set_weight('utprof_overrides', 10);
+  \Drupal::service(ModuleWeight::class)->set('utprof_overrides', 10);
 }
