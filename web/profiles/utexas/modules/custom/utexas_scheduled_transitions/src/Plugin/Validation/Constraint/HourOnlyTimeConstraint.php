@@ -2,17 +2,18 @@
 
 namespace Drupal\utexas_scheduled_transitions\Plugin\Validation\Constraint;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\Validation\Attribute\Constraint as ValidationConstraint;
 use Symfony\Component\Validator\Constraint;
 
 /**
  * Validates that a datetime is set to the top of the hour.
- *
- * @Constraint(
- *   id = "HourOnlyTime",
- *   label = @Translation("Hour only time"),
- *   type = "datetime"
- * )
  */
+#[ValidationConstraint(
+  id: 'HourOnlyTime',
+  label: new TranslatableMarkup("Hour only time"),
+  type: ['datetime'],
+)]
 class HourOnlyTimeConstraint extends Constraint {
 
   /**
