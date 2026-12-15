@@ -4,10 +4,6 @@
     "type": "project",
     "license": ["GPL-2.0-or-later"],
     "repositories": {
-        "asset-packagist": {
-            "type": "composer",
-            "url": "https://asset-packagist.org"
-        },
         "upstream": {
             "type": "path",
             "url": "upstream-configuration"
@@ -41,17 +37,10 @@
                 "[project-root]/.gitattributes": false
             }
         },
-        "installer-types": [
-            "utexas-development",
-            "npm-asset",
-            "bower-asset"
-        ],
         "installer-paths": {
             "web/core": ["type:drupal-core"],
             "web/libraries/{$name}": [
-                "type:drupal-library",
-                "type:bower-asset",
-                "type:npm-asset"
+                "type:drupal-library"
             ],
             "web/modules/contrib/{$name}": ["type:drupal-module"],
             "web/modules/custom/{$name}": ["type:drupal-custom-module"],
@@ -60,8 +49,7 @@
             "web/themes/contrib/{$name}": ["type:drupal-theme"],
             "web/themes/custom/{$name}": ["type:drupal-custom-theme"],
             "drush/Commands/contrib/{$name}": ["type:drupal-drush"],
-            "web/private/scripts/quicksilver/{$name}/": ["type:quicksilver-script"],
-            ".docksal": ["type:utexas-development"]
+            "web/private/scripts/quicksilver/{$name}/": ["type:quicksilver-script"]
         },
         "composer-exit-on-patch-failure": true,
         "patchLevel": {
@@ -83,7 +71,6 @@
             "composer/installers": true,
             "cweagans/composer-patches": true,
             "drupal/core-composer-scaffold": true,
-            "oomphinc/composer-installers-extender": true,
             "simplesamlphp/composer-module-installer": true,
             "utexas/*": true,
             "phpstan/extension-installer": true,
