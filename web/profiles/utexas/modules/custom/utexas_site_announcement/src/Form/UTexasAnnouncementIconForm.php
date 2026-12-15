@@ -10,6 +10,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\file\Upload\FormFileUploader;
 use Drupal\utexas_site_announcement\Services\UTexasAnnouncementIconOptions;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -197,7 +198,7 @@ class UTexasAnnouncementIconForm extends EntityForm {
    *   if there was an error. Function returns NULL if no file was uploaded.
    *
    * @internal
-   *   This function wraps file_save_upload() to allow correct error handling in
+   *   This function wraps the upload to allow correct error handling in
    *   forms.
    */
   private function saveFromForm(array $element, FormStateInterface $form_state, $delta = NULL, $replace = FileExists::Rename) {
@@ -205,11 +206,11 @@ class UTexasAnnouncementIconForm extends EntityForm {
     // from $_SESSION.
     $errors_before = $this->messenger()->deleteByType(MessengerInterface::TYPE_ERROR);
 
-    $upload_location = $element['#upload_location'] ?? FALSE;
+    $upload_location = $element['#upload_location'] ?? 'public://announcement_icons/';
     $upload_name = implode('_', $element['#parents']);
     $upload_validators = $element['#upload_validators'] ?? [];
 
-    $result = file_save_upload($upload_name, $upload_validators, $upload_location, $delta, $replace);
+    $result = \Drupal::service(FormFileUploader::class)->saveFormUploadedFiles($upload_name, $upload_validators, $upload_location, $delta, $replace);
 
     // Get new errors that are generated while trying to save the upload. This
     // will also clear them from $_SESSION.
