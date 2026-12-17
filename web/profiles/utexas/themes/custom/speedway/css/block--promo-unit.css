@@ -17,6 +17,11 @@
     max-width: 100cqw;
   }
 
+  a:hover,
+  a:focus-visible {
+    color: var(--ut-burntorange--s10);
+  }
+
   /* On small screens, the image stacks */
   .image-wrapper {
     flex-shrink: 1;
