@@ -17,7 +17,8 @@
         "utexas/upstream-configuration": "*"
     },
     "conflict": {
-        "drupal/drupal": "*"
+        "drupal/drupal": "*",
+        "symfony/cache": "~8.0.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

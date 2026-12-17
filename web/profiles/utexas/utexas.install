@@ -112,10 +112,11 @@ function utexas_install() {
     }
   }
 
-  // Disable select Editoria11y tests (#298).
+  // Add default Editoria11y settings (#298, #402).
   \Drupal::configFactory()
     ->getEditable('editoria11y.settings')
     ->set('tests_off', 'CONTRAST_WARNING_GRAPHIC,LINK_CLICK_HERE,HEADING_SKIPPED_LEVEL,LINK_IMAGE_ALT')
+    ->set('ignore_elements', '[data-calendar-view-name="utevent_calendar_page"]')
     ->save();
 }
 
@@ -1646,4 +1647,23 @@ function utexas_update_11016() {
   if (InstallationHelper::moduleHasNoActiveDependencies($module)) {
     \Drupal::service('module_installer')->uninstall([$module], FALSE);
   }
+}
+
+/**
+ * Update default Editoria11y exclusions to not include FullCalendar (#402).
+ */
+function utexas_update_11017() {
+  $config = \Drupal::service('config.factory')->getEditable('editoria11y.settings');
+  $new_setting = '[data-calendar-view-name="utevent_calendar_page"]';
+  $current_settings = $config->get('ignore_elements');
+  // Account for any existing exclusions.
+  if (!empty($current_settings)) {
+    $settings_array = explode(',', $current_settings);
+    $settings_array[] = $new_setting;
+    $settings = implode(',', $settings_array);
+  }
+  else {
+    $settings = $new_setting;
+  }
+  $config->set('ignore_elements', $settings)->save();
 }
