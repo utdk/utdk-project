@@ -91,13 +91,31 @@ class UtexasGoogleSearch extends BlockBase implements ContainerFactoryPluginInte
   /**
    * {@inheritdoc}
    */
-  public function buildConfigurationForm(array $form, FormStateInterface $form_state) {
-    $form = parent::buildConfigurationForm($form, $form_state);
-    $google_pse_id = \Drupal::state()->get('utexas.google_pse_id') ?? '';
+  public function blockForm($form, FormStateInterface $form_state) {
+    $google_pse_id = \Drupal::state()->get('utexas.google_pse_id') ?? NULL;
     if (empty($google_pse_id)) {
-      $this->messenger()->addError($this->t('No Google Search configurations exist. Add one at <a href="/admin/config/content/utexas">/admin/config/content/utexas</a>.'));
+      $form['inline_warning'] = [
+        '#type' => 'container',
+        '#attributes' => [
+          'class' => ['messages', 'messages--warning'],
+          'role' => 'alert',
+        ],
+        'message' => [
+          '#markup' => $this->t('No Google Search configurations exist. Add one at <a href="/admin/config/content/utexas">/admin/config/content/utexas</a>.'),
+        ],
+      ];
     }
     return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockValidate($form, FormStateInterface $form_state) {
+    $google_pse_id = \Drupal::state()->get('utexas.google_pse_id') ?? NULL;
+    if (empty($google_pse_id)) {
+      $form_state->setErrorByName('title', $this->t('No Google Search configurations exist. Add one at <a href="/admin/config/content/utexas">/admin/config/content/utexas</a>.'));
+    }
   }
 
   /**
