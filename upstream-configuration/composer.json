@@ -49,6 +49,7 @@
         "drupal/seckit": "2.0.3",
         "drupal/schema_metatag": "3.1.0",
         "drupal/smart_date": "4.2.8",
+        "drupal/text_with_summary": "1.0.0",
         "drupal/trash": "3.1.2",
         "drupal/updated": "2.0.0",
         "drupal/url_embed": "3.0.3",
