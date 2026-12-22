@@ -2,14 +2,14 @@ langcode: en
 status: true
 dependencies:
   module:
-    - bootstrap_horizontal_tabs
+    - utexas_bootstrap_horizontal_tabs
     - node
 id: node.field_utprof_content
 field_name: field_utprof_content
 entity_type: node
 type: bootstrap_horizontal_tabs
 settings: {  }
-module: bootstrap_horizontal_tabs
+module: utexas_bootstrap_horizontal_tabs
 locked: true
 cardinality: -1
 translatable: true

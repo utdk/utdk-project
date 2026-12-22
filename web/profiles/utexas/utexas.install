@@ -57,16 +57,18 @@ function utexas_install() {
     ->set('cache.page.max_age', 86400)->save();
 
   // Add permissions to anonymous role.
-  Role::loadOverrideFree(RoleInterface::ANONYMOUS_ID)->grantPermissions([
+  $anon_perms = [
     'access content',
     'use text format restricted_html',
     'view media',
-  ]);
+  ];
+  user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, $anon_perms);
   // Add permissions to authenticated role.
-  Role::loadOverrideFree(RoleInterface::AUTHENTICATED_ID)->grantPermissions([
+  $auth_perms = [
     'access content',
     'view media',
-  ]);
+  ];
+  user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, $auth_perms);
 
   // Add default manager and editor roles.
   Role::create([
@@ -112,11 +114,10 @@ function utexas_install() {
     }
   }
 
-  // Add default Editoria11y settings (#298, #402).
+  // Disable select Editoria11y tests (#298).
   \Drupal::configFactory()
     ->getEditable('editoria11y.settings')
     ->set('tests_off', 'CONTRAST_WARNING_GRAPHIC,LINK_CLICK_HERE,HEADING_SKIPPED_LEVEL,LINK_IMAGE_ALT')
-    ->set('ignore_elements', '[data-calendar-view-name="utevent_calendar_page"]')
     ->save();
 }
 
@@ -167,7 +168,7 @@ function utexas_update_8103() {
  * Add Google CSE permission to Authenticated role.
  */
 function utexas_update_8104() {
-  Role::loadOverrideFree(RoleInterface::AUTHENTICATED_ID)->grantPermissions(['search Google CSE']);
+  user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, ['search Google CSE']);
 }
 
 /**
@@ -1666,4 +1667,42 @@ function utexas_update_11017() {
     $settings = $new_setting;
   }
   $config->set('ignore_elements', $settings)->save();
+}
+
+/**
+ * Uninstall bootstrap_horizontal_tabs module (#387).
+ *
+ * Install utexas_bootstrap_horizontal_tabs module (#387).
+ */
+function utexas_update_11018() {
+  $config_names = [
+    'core.entity_form_display.node.utprof_profile.default',
+    'core.entity_view_display.node.utprof_profile.default',
+    'core.entity_view_display.node.utprof_profile.full',
+    'core.entity_view_display.node.utprof_profile.teaser',
+    'core.entity_view_display.node.utprof_profile.utexas_basic',
+    'core.entity_view_display.node.utprof_profile.utexas_name_only',
+    'core.entity_view_display.node.utprof_profile.utexas_prominent',
+    'field.field.node.utprof_profile.field_utprof_content',
+    'field.storage.node.field_utprof_content',
+  ];
+  foreach ($config_names as $config_name) {
+    $config = \Drupal::configFactory()->getEditable($config_name);
+    $config_path = \Drupal::service('extension.list.module')->getPath('utprof_content_type_profile') . '/config/install/' . $config_name . '.yml';
+    if (!empty($config_path)) {
+      $data = Yaml::parse(file_get_contents($config_path));
+      if (is_array($data)) {
+        $config->setData($data)->save();
+      }
+    }
+  }
+  $module_install = 'utexas_bootstrap_horizontal_tabs';
+  if (\Drupal::moduleHandler()->moduleExists($module_install) === FALSE) {
+    \Drupal::service('module_installer')->install([$module_install]);
+  }
+  $module_uninstall = 'bootstrap_horizontal_tabs';
+  if (InstallationHelper::moduleHasNoActiveDependencies($module_uninstall)) {
+    \Drupal::service('module_installer')->uninstall([$module_uninstall], FALSE);
+  }
+
 }

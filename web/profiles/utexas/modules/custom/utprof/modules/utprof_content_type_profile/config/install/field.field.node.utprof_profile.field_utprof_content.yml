@@ -5,7 +5,7 @@ dependencies:
     - field.storage.node.field_utprof_content
     - node.type.utprof_profile
   module:
-    - bootstrap_horizontal_tabs
+    - utexas_bootstrap_horizontal_tabs
 id: node.utprof_profile.field_utprof_content
 field_name: field_utprof_content
 entity_type: node

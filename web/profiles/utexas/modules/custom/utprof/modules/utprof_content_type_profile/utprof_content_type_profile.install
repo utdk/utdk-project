@@ -28,11 +28,6 @@ function utprof_content_type_profile_install() {
   // if those roles exist.
   Permissions::assignPermissions('editor', 'utexas_content_editor');
   Permissions::assignPermissions('manager', 'utexas_site_manager');
-
-  // Set bootstrap_horizontal_tabs to Bootstrap 4 (#392).
-  $bootstrap_horizontal_tabs = \Drupal::configFactory()->getEditable('bootstrap_horizontal_tabs.settings');
-  $bootstrap_horizontal_tabs->set("version", '5');
-  $bootstrap_horizontal_tabs->save();
 }
 
 /**
