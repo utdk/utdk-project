@@ -279,7 +279,7 @@ class UTexasInstagramApi implements UTexasInstagramApiInterface {
     $endpoint = $account->user_id . "/media";
     $params = [
       'access_token' => $this->token,
-      'fields' => 'caption,id,media_type,media_url,permalink,thumbnail_url,timestamp,username',
+      'fields' => 'alt_text,caption,id,media_type,media_url,permalink,thumbnail_url,timestamp,username',
       'limit' => '9',
     ];
     return $this->request(self::INSTAGRAM_DATA_URI . $endpoint, $params, 'GET');

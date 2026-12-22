@@ -122,12 +122,8 @@ class InstagramHelper {
       if (isset($post->caption)) {
         $caption = str_replace("\n", "<br />", $post->caption);
         $instagram_posts[$key]['pic_text'] = \Drupal::service(TextSummary::class)->generate($caption, 'restricted_html', 300);
-        $instagram_posts[$key]['pic_alt'] = $instagram_posts[$key]['pic_text'];
       }
-      else {
-        $instagram_posts[$key]['pic_alt'] = 'Image from ' . $data[0]->username;
-      }
-
+      $instagram_posts[$key]['pic_alt'] = $post->alt_text ?? '';
       $instagram_posts[$key]['pic_link'] = $post->permalink;
 
       if ($post->media_type === "VIDEO") {
